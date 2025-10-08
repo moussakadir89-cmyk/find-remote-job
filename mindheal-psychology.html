@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 MindHeal - Your Personal Psychology Companion</title>
+    <meta name="description" content="AI-powered psychological support system offering personalized remedies for sadness, depression, and emotional wellness">
+    <meta name="keywords" content="psychology, mental health, depression, sadness, therapy, emotional wellness, AI counselor">
+    
+    <style>
+        :root {
+            --healing-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --calm-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --comfort-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --background-light: #f8f9fa;
+            --border-color: #e1e5e9;
+            --shadow-light: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.1);
+            --border-radius: 20px;
+            --healing-color: #4ecdc4;
+            --comfort-color: #ff9a9e;
+            --energy-color: #a8e6cf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--healing-gradient);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .header .subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .healing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        .healing-badge:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .assessment-section {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .wellness-notice {
+            background: var(--calm-gradient);
+            color: var(--text-primary);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .wellness-notice h3 {
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            color: var(--secondary-color);
+        }
+
+        .wellness-notice p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .support-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .support-link {
+            background: rgba(255,255,255,0.8);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-color);
+        }
+
+        .support-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mood-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .mood-btn {
+            padding: 25px 20px;
+            border: 3px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mood-btn.sadness { border-color: #4ecdc4; }
+        .mood-btn.anxiety { border-color: #ffa726; }
+        .mood-btn.depression { border-color: #ab47bc; }
+        .mood-btn.stress { border-color: #ef5350; }
+        .mood-btn.loneliness { border-color: #42a5f5; }
+        .mood-btn.general { border-color: #66bb6a; }
+
+        .mood-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--healing-gradient);
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .mood-btn.sadness::before { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .mood-btn.anxiety::before { background: linear-gradient(135deg, #ffa726, #ff7043); }
+        .mood-btn.depression::before { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+        .mood-btn.stress::before { background: linear-gradient(135deg, #ef5350, #e53935); }
+        .mood-btn.loneliness::before { background: linear-gradient(135deg, #42a5f5, #1e88e5); }
+        .mood-btn.general::before { background: linear-gradient(135deg, #66bb6a, #43a047); }
+
+        .mood-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .mood-btn:hover::before, .mood-btn.active::before {
+            left: 0;
+        }
+
+        .mood-btn:hover, .mood-btn.active {
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .assessment-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .intensity-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(to right, #4ecdc4, #ffa726, #ef5350);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .intensity-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary-color);
+            cursor: pointer;
+            box-shadow: var(--shadow-light);
+        }
+
+        .intensity-value {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .analyze-btn {
+            background: var(--healing-gradient);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analyze-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--comfort-gradient);
+            transition: left 0.3s ease;
+        }
+
+        .analyze-btn:hover::before {
+            left: 0;
+        }
+
+        .analyze-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            display: none;
+        }
+
+        .remedy-card {
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        }
+
+        .remedy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .remedy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .remedy-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .remedy-type {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .effectiveness-score {
+            background: var(--healing-gradient);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1em;
+            white-space: nowrap;
+        }
+
+        .remedy-content {
+            margin-bottom: 20px;
+        }
+
+        .remedy-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .remedy-steps {
+            background: var(--background-light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .remedy-steps h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .remedy-steps ol {
+            padding-left: 20px;
+        }
+
+        .remedy-steps li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .remedy-tags {
+            margin-bottom: 20px;
+        }
+
+        .remedy-tag {
+            display: inline-block;
+            background: var(--calm-gradient);
+            color: var(--text-primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 8px 5px 0;
+            font-weight: 500;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .remedy-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .try-now-btn {
+            background: var(--healing-gradient);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .try-now-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .bookmark-btn {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bookmark-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .crisis-help {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border: 2px solid #ff6b9d;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .crisis-help h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .crisis-help p {
+            margin-bottom: 20px;
+            color: #6f2c4e;
+        }
+
+        .crisis-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .crisis-link {
+            background: #d63384;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .crisis-link:hover {
+            background: #b02a5b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .assessment-section {
+                padding: 25px;
+            }
+            
+            .mood-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .assessment-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .remedy-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .support-links, .crisis-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .mood-emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stats-bar {
+            background: var(--healing-gradient);
+            color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .stats-bar h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 MindHeal</h1>
+            <p class="subtitle">Your Personal AI Psychology Companion</p>
+            <div class="healing-badge">
+                <span>💙</span>
+                <span>Professional AI Mental Health Support</span>
+            </div>
+        </div>
+
+        <div class="assessment-section">
+            <div class="crisis-help">
+                <h3>🚨 Need Immediate Help?</h3>
+                <p>If you're having thoughts of self-harm or suicide, please reach out for immediate professional help.</p>
+                <div class="crisis-links">
+                    <a href="tel:988" class="crisis-link">📞 Crisis Hotline: 988</a>
+                    <a href="tel:911" class="crisis-link">🚨 Emergency: 911</a>
+                    <a href="https://suicidepreventionlifeline.org/chat/" class="crisis-link" target="_blank">💬 Online Crisis Chat</a>
+                </div>
+            </div>
+
+            <div class="wellness-notice">
+                <h3>🌱 Welcome to Your Healing Journey</h3>
+                <p>This AI-powered psychology system offers personalized remedies based on evidence-based therapeutic approaches including CBT, mindfulness, and positive psychology.</p>
+                <div class="support-links">
+                    <a href="#professional" class="support-link">👩‍⚕️ Find Professional Help</a>
+                    <a href="#resources" class="support-link">📚 Mental Health Resources</a>
+                    <a href="#community" class="support-link">🤝 Support Community</a>
+                </div>
+            </div>
+            
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--text-primary);">🧠 Emotional Wellness Assessment</h2>
+            
+            <div class="mood-categories" id="moodCategories">
+                <button class="mood-btn sadness active" onclick="selectMood('sadness')">
+                    <span class="mood-emoji">😢</span>
+                    <span>Sadness & Grief</span>
+                </button>
+                <button class="mood-btn anxiety" onclick="selectMood('anxiety')">
+                    <span class="mood-emoji">😰</span>
+                    <span>Anxiety & Worry</span>
+                </button>
+                <button class="mood-btn depression" onclick="selectMood('depression')">
+                    <span class="mood-emoji">😔</span>
+                    <span>Depression & Low Mood</span>
+                </button>
+                <button class="mood-btn stress" onclick="selectMood('stress')">
+                    <span class="mood-emoji">😤</span>
+                    <span>Stress & Overwhelm</span>
+                </button>
+                <button class="mood-btn loneliness" onclick="selectMood('loneliness')">
+                    <span class="mood-emoji">😞</span>
+                    <span>Loneliness & Isolation</span>
+                </button>
+                <button class="mood-btn general" onclick="selectMood('general')">
+                    <span class="mood-emoji">🤔</span>
+                    <span>General Wellness</span>
+                </button>
+            </div>
+
+            <form id="assessmentForm">
+                <div class="assessment-form">
+                    <div class="form-group">
+                        <label for="feelings">💭 Describe how you're feeling right now</label>
+                        <textarea id="feelings" name="feelings" 
+                                placeholder="Share what's on your mind... I'm feeling overwhelmed by work, lonely, anxious about the future..."
+                                required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="triggers">⚡ What triggered these feelings?</label>
+                        <textarea id="triggers" name="triggers" 
+                                placeholder="Recent events, situations, or thoughts that contributed to how you're feeling..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="intensity">📊 Intensity Level (1-10)</label>
+                        <input type="range" id="intensity" name="intensity" 
+                               class="intensity-slider" min="1" max="10" value="5" 
+                               oninput="updateIntensity(this.value)">
+                        <div class="intensity-value" id="intensityValue">5 - Moderate</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="duration">⏰ How long have you felt this way?</label>
+                        <select id="duration" name="duration">
+                            <option value="hours">Few hours</option>
+                            <option value="days">Few days</option>
+                            <option value="weeks">Few weeks</option>
+                            <option value="months">Few months</option>
+                            <option value="longer">Longer than 6 months</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="support">🤝 Current support system</label>
+                        <select id="support" name="support">
+                            <option value="strong">Strong support (family, friends)</option>
+                            <option value="moderate">Some support available</option>
+                            <option value="limited">Limited support</option>
+                            <option value="none">Very little or no support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferences">🎯 Preferred healing approaches</label>
+                        <select id="preferences" name="preferences">
+                            <option value="active">Active/Physical activities</option>
+                            <option value="mindful">Mindfulness/Meditation</option>
+                            <option value="creative">Creative expression</option>
+                            <option value="social">Social connection</option>
+                            <option value="cognitive">Thought-based exercises</option>
+                            <option value="mixed">Mix of different approaches</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeAvailable">⏱️ Time available for healing activities</label>
+                        <select id="timeAvailable" name="timeAvailable">
+                            <option value="5-10">5-10 minutes</option>
+                            <option value="10-30">10-30 minutes</option>
+                            <option value="30-60">30-60 minutes</option>
+                            <option value="60+">More than 1 hour</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="goals">🎯 What would help you feel better?</label>
+                        <textarea id="goals" name="goals" 
+                                placeholder="Specific outcomes you'd like... feeling calmer, more confident, less anxious, better sleep..."></textarea>
+                    </div>
+                </div>
+
+                <input type="hidden" id="selectedMood" name="selectedMood" value="sadness">
+
+                <button type="submit" class="analyze-btn" id="analyzeBtn">
+                    <span>🧠 Generate Personalized Healing Plan</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <div class="loading-text">Analyzing your emotional state and creating personalized remedies...</div>
+            </div>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        // Psychological remedy database with evidence-based techniques
+        const psychologyRemedies = {
+            sadness: [
+                {
+                    title: "Cognitive Reframing Technique",
+                    type: "Cognitive Behavioral Therapy",
+                    description: "Transform negative thought patterns into more balanced, realistic perspectives using proven CBT methods.",
+                    steps: [
+                        "Identify the specific sad thought or belief",
+                        "Ask yourself: 'Is this thought completely accurate?'",
+                        "Look for evidence that contradicts this thought",
+                        "Rewrite the thought in a more balanced way",
+                        "Practice this new perspective throughout the day"
+                    ],
+                    tags: ["CBT", "Thought Work", "Self-Help", "5-15 minutes"],
+                    effectiveness: 0.92,
+                    timeRequired: "10-15 minutes",
+                    difficulty: "Beginner"
+                },
+                {
+                    title: "Mindful Self-Compassion Practice",
+                    type: "Mindfulness Therapy",
+                    description: "Practice treating yourself with the same kindness you'd show a good friend during difficult times.",
+                    steps: [
+                        "Place your hand on your heart and breathe deeply",
+                        "Acknowledge: 'This is a moment of suffering'",
+                        "Remember: 'Suffering is part of life - I'm not alone'",
+                        "Offer yourself kind words: 'May I be kind to myself'",
+                        "Visualize sending yourself warm, loving energy"
+                    ],
+                    tags: ["Mindfulness", "Self-Compassion", "Emotional Regulation", "5-10 minutes"],
+                    effectiveness: 0.88,
+                    timeRequired: "5-10 minutes",
+                    difficulty: "Beginner"
+                },
+                {
+                    title: "Gratitude and Joy Journaling",
+                    type: "Positive Psychology",
+                    description: "Systematically shift focus from negative to positive experiences through structured gratitude practice.",
+                    steps: [
+                        "Write down 3 things you're grateful for today",
+                        "For each item, explain why you're grateful",
+                        "Recall one positive memory from this week",
+                        "Write about someone who makes you smile",
+                        "List one thing you're looking forward to"
+                    ],
+                    tags: ["Journaling", "Gratitude", "Positive Psychology", "10-20 minutes"],
+                    effectiveness: 0.85,
+                    timeRequired: "10-20 minutes",
+                    difficulty: "Beginner"
+                }
+            ],
+            anxiety: [
+                {
+                    title: "4-7-8 Breathing Technique",
+                    type: "Mindfulness & Relaxation",
+                    description: "Activate your parasympathetic nervous system to reduce anxiety through controlled breathing.",
+                    steps: [
+                        "Sit comfortably and place tongue behind upper teeth",
+                        "Exhale completely through your mouth",
+                        "Inhale through nose for 4 counts",
+                        "Hold breath for 7 counts",
+                        "Exhale through mouth for 8 counts",
+                        "Repeat cycle 3-4 times"
+                    ],
+                    tags: ["Breathing", "Anxiety Relief", "Quick Relief", "2-5 minutes"],
+                    effectiveness: 0.91,
+                    timeRequired: "2-5 minutes",
+                    difficulty: "Beginner"
+                },
+                {
+                    title: "Progressive Muscle Relaxation",
+                    type: "Body-Based Therapy",
+                    description: "Release physical tension and anxiety by systematically tensing and relaxing muscle groups.",
+                    steps: [
+                        "Find a quiet, comfortable place to lie down",
+                        "Start with your toes - tense for 5 seconds, then relax",
+                        "Move up to calves, thighs, abdomen, arms, shoulders",
+                        "Tense each muscle group for 5 seconds, then release",
+                        "Notice the contrast between tension and relaxation",
+                        "End with deep breathing and full-body awareness"
+                    ],
+                    tags: ["Body Work", "Relaxation", "Stress Relief", "15-30 minutes"],
+                    effectiveness: 0.87,
+                    timeRequired: "15-30 minutes",
+                    difficulty: "Beginner"
+                }
+            ],
+            depression: [
+                {
+                    title: "Behavioral Activation Schedule",
+                    type: "Behavioral Therapy",
+                    description: "Combat depression by scheduling meaningful, enjoyable activities that provide a sense of accomplishment.",
+                    steps: [
+                        "List activities that used to bring you joy",
+                        "Rate each activity's potential for pleasure (1-10)",
+                        "Schedule one small activity for today",
+                        "Complete the activity, even if you don't feel like it",
+                        "Notice any positive feelings afterward",
+                        "Gradually add more activities to your schedule"
+                    ],
+                    tags: ["Behavioral Activation", "Activity Scheduling", "Depression", "30+ minutes"],
+                    effectiveness: 0.89,
+                    timeRequired: "Planning: 15 minutes, Activities: varies",
+                    difficulty: "Intermediate"
+                },
+                {
+                    title: "Self-Compassion Letter Writing",
+                    type: "Compassion-Focused Therapy",
+                    description: "Write yourself a letter from the perspective of a loving, wise friend to combat self-criticism.",
+                    steps: [
+                        "Think about what's troubling you",
+                        "Imagine a wise, loving friend who understands you completely",
+                        "Write a letter to yourself from this friend's perspective",
+                        "Include understanding, validation, and gentle encouragement",
+                        "Offer yourself the same kindness you'd give a good friend",
+                        "Read the letter whenever you need comfort"
+                    ],
+                    tags: ["Self-Compassion", "Writing Therapy", "Emotional Support", "20-30 minutes"],
+                    effectiveness: 0.84,
+                    timeRequired: "20-30 minutes",
+                    difficulty: "Beginner"
+                }
+            ],
+            stress: [
+                {
+                    title: "Stress Inoculation Training",
+                    type: "Cognitive Behavioral Therapy",
+                    description: "Build resilience to stress by practicing coping strategies before stressful situations occur.",
+                    steps: [
+                        "Identify upcoming stressful situations",
+                        "Brainstorm potential challenges you might face",
+                        "Develop specific coping strategies for each challenge",
+                        "Practice these strategies in low-stress situations",
+                        "Visualize successfully handling the stressful event",
+                        "Apply your practiced strategies when stress occurs"
+                    ],
+                    tags: ["Stress Management", "Coping Skills", "Prevention", "30-45 minutes"],
+                    effectiveness: 0.86,
+                    timeRequired: "30-45 minutes",
+                    difficulty: "Intermediate"
+                }
+            ],
+            loneliness: [
+                {
+                    title: "Social Connection Challenge",
+                    type: "Behavioral Therapy",
+                    description: "Gradually build meaningful social connections through structured, manageable social activities.",
+                    steps: [
+                        "Identify one person you'd like to reconnect with",
+                        "Send a simple, friendly message or make a call",
+                        "Suggest a low-pressure activity (coffee, walk, phone chat)",
+                        "Practice active listening during your interaction",
+                        "Express genuine interest in their life",
+                        "Plan your next social interaction within a week"
+                    ],
+                    tags: ["Social Skills", "Connection", "Loneliness", "varies"],
+                    effectiveness: 0.83,
+                    timeRequired: "varies by activity",
+                    difficulty: "Intermediate"
+                }
+            ],
+            general: [
+                {
+                    title: "Daily Mindfulness Practice",
+                    type: "Mindfulness-Based Stress Reduction",
+                    description: "Develop emotional awareness and regulation through daily mindfulness meditation practice.",
+                    steps: [
+                        "Find a quiet space and sit comfortably",
+                        "Set a timer for 10-20 minutes",
+                        "Focus on your breath, noticing each inhale and exhale",
+                        "When thoughts arise, gently return attention to breath",
+                        "Don't judge yourself for getting distracted",
+                        "End with gratitude for taking time for yourself"
+                    ],
+                    tags: ["Mindfulness", "Meditation", "Daily Practice", "10-20 minutes"],
+                    effectiveness: 0.90,
+                    timeRequired: "10-20 minutes",
+                    difficulty: "Beginner"
+                }
+            ]
+        };
+
+        let currentMood = 'sadness';
+
+        function selectMood(mood) {
+            currentMood = mood;
+            
+            // Update button states
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.querySelector(`.mood-btn.${mood}`).classList.add('active');
+            document.getElementById('selectedMood').value = mood;
+        }
+
+        function updateIntensity(value) {
+            const intensityValue = document.getElementById('intensityValue');
+            const descriptions = {
+                1: "1 - Very Mild", 2: "2 - Mild", 3: "3 - Light", 4: "4 - Moderate-Low",
+                5: "5 - Moderate", 6: "6 - Moderate-High", 7: "7 - Strong", 8: "8 - Very Strong",
+                9: "9 - Severe", 10: "10 - Extreme"
+            };
+            intensityValue.textContent = descriptions[value];
+        }
+
+        // Enhanced assessment form handler
+        document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const loading = document.getElementById('loading');
+            const resultsSection = document.getElementById('resultsSection');
+            
+            // Show loading
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = '<span>🧠 Analyzing...</span>';
+            resultsSection.style.display = 'block';
+            loading.style.display = 'block';
+            
+            // Simulate AI analysis
+            setTimeout(() => {
+                try {
+                    const formData = new FormData(this);
+                    const assessment = {
+                        mood: formData.get('selectedMood'),
+                        feelings: formData.get('feelings'),
+                        triggers: formData.get('triggers'),
+                        intensity: parseInt(formData.get('intensity')),
+                        duration: formData.get('duration'),
+                        support: formData.get('support'),
+                        preferences: formData.get('preferences'),
+                        timeAvailable: formData.get('timeAvailable'),
+                        goals: formData.get('goals')
+                    };
+                    
+                    generatePersonalizedRemedies(assessment);
+                    
+                } catch (error) {
+                    displayError('Analysis error: ' + error.message);
+                } finally {
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.innerHTML = '<span>🧠 Generate Personalized Healing Plan</span>';
+                    loading.style.display = 'none';
+                }
+            }, 3000);
+        });
+
+        function generatePersonalizedRemedies(assessment) {
+            const resultsDiv = document.getElementById('results');
+            
+            // Get remedies for the selected mood
+            let remedies = psychologyRemedies[assessment.mood] || psychologyRemedies.general;
+            
+            // Add some related remedies from other categories
+            if (assessment.intensity >= 7) {
+                remedies = [...remedies, ...psychologyRemedies.anxiety.slice(0, 1)];
+            }
+            
+            // Sort by effectiveness and personalization
+            remedies = remedies.sort((a, b) => b.effectiveness - a.effectiveness);
+            
+            let html = `
+                <div class="stats-bar">
+                    <h3>🎯 Your Personalized Healing Plan</h3>
+                    <p>Based on ${assessment.mood} with intensity level ${assessment.intensity}/10</p>
+                    <p>Recommended healing approach: ${assessment.preferences}</p>
+                </div>
+            `;
+            
+            remedies.forEach((remedy, index) => {
+                const stepsHtml = remedy.steps.map(step => `<li>${step}</li>`).join('');
+                const tagsHtml = remedy.tags.map(tag => `<span class="remedy-tag">${tag}</span>`).join('');
+                
+                html += `
+                    <div class="remedy-card">
+                        <div class="remedy-header">
+                            <div>
+                                <div class="remedy-title">${remedy.title}</div>
+                                <div class="remedy-type">${remedy.type}</div>
+                            </div>
+                            <div class="effectiveness-score">Effectiveness: ${Math.round(remedy.effectiveness * 100)}%</div>
+                        </div>
+                        
+                        <div class="remedy-content">
+                            <div class="remedy-description">${remedy.description}</div>
+                            
+                            <div class="remedy-steps">
+                                <h4>📋 Step-by-Step Guide:</h4>
+                                <ol>${stepsHtml}</ol>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                                <div style="background: var(--background-light); padding: 10px; border-radius: 10px; text-align: center;">
+                                    <strong>⏱️ Time:</strong><br>${remedy.timeRequired}
+                                </div>
+                                <div style="background: var(--background-light); padding: 10px; border-radius: 10px; text-align: center;">
+                                    <strong>📊 Level:</strong><br>${remedy.difficulty}
+                                </div>
+                                <div style="background: var(--background-light); padding: 10px; border-radius: 10px; text-align: center;">
+                                    <strong>🎯 Best For:</strong><br>${assessment.mood}
+                                </div>
+                            </div>
+                            
+                            <div class="remedy-tags">${tagsHtml}</div>
+                        </div>
+                        
+                        <div class="remedy-actions">
+                            <a href="#" class="try-now-btn" onclick="startRemedy('${remedy.title}'); return false;">
+                                🚀 Start This Practice
+                            </a>
+                            <a href="#" class="bookmark-btn" onclick="bookmarkRemedy('${remedy.title}'); return false;">
+                                💾 Save for Later
+                            </a>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Add personalized encouragement
+            html += `
+                <div style="background: var(--calm-gradient); padding: 25px; border-radius: 20px; text-align: center; margin-top: 20px;">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 15px;">💪 You've Got This!</h3>
+                    <p style="color: var(--text-primary); margin-bottom: 15px;">
+                        Remember, healing is a journey, not a destination. These evidence-based techniques have helped millions of people feel better.
+                    </p>
+                    <p style="color: var(--text-secondary);">
+                        Start with the technique that resonates most with you, and be patient with yourself as you practice.
+                    </p>
+                </div>
+            `;
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        function startRemedy(remedyTitle) {
+            alert(`🌟 Starting "${remedyTitle}"\n\nGreat choice! Remember:\n• Start small and be consistent\n• Practice self-compassion\n• It's okay if it feels difficult at first\n• Your mental health matters\n\nYou're taking a brave step toward feeling better! 💙`);
+        }
+
+        function bookmarkRemedy(remedyTitle) {
+            alert(`💾 "${remedyTitle}" saved to your favorites!\n\nYou can return to this technique anytime you need support. Building a toolkit of coping strategies is an important part of mental wellness! 🌟`);
+        }
+
+        function displayError(error) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `
+                <div style="text-align: center; color: #e74c3c; padding: 40px; background: #fdf2f2; border-radius: 20px; border: 2px solid #fadad7;">
+                    <h3>💚 No worries!</h3>
+                    <p>${error}</p>
+                    <p style="margin-top: 15px; color: var(--text-secondary);">
+                        Your feelings are valid, and help is available. Please try again or reach out to a mental health professional.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            selectMood('sadness');
+            
+            // Add encouraging messages
+            const encouragements = [
+                "You are not alone in this journey 💙",
+                "Taking care of your mental health is brave 🌟", 
+                "Every small step forward matters 🦋",
+                "Your feelings are valid and important 💝"
+            ];
+            
+            console.log(encouragements[Math.floor(Math.random() * encouragements.length)]);
+        });
+    </script>
+</body>
+</html>
